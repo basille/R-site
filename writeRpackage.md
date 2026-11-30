@@ -199,8 +199,8 @@ package can be released to CRAN:
 
 With the help of a the package `pkgdown`, it is super easy to create a
 nice, user-friendly website, that can be hosted for instance on GitHub
-Pages. You first need to create (or check) a temporary Personal access
-tokens (PAT) to GitHub with:
+Pages. You first need to create (or check) a temporary [Personal access
+tokens](https://github.com/settings/tokens/) (PAT) to GitHub with:
 
     gitcreds::gitcreds_set()
     credentials::set_github_pat()
@@ -223,6 +223,9 @@ What it does:
 -   Use the GitHub Pages URL as the home page of the package (including
     in `DESCRIPTION`).
 
+Note that you need to add the `.github/` folder to the tracked files,
+and push it to GitHub.
+
 Then to render the website locally, use:
 
     pkgdown::build_site()
@@ -233,22 +236,25 @@ in
 [pkgdown::build\_reference](https://pkgdown.r-lib.org/reference/build_reference.html)):
 
     reference:
-    - title: Basic, but Hopefully Useful, Functions
-
-    - subtitle: Data management
-      desc: >
-        Functions to handle data from vectors and data frames.
-      contents:
+    - title: Data management
+      desc: Functions to handle data from vectors and data frames.
+    - contents:
       - colNAs
       - extrange
       - kcut
       - …
 
-Now every time a commit is pushed on the GitHub repository, GitHub
-Actions will build the website and make it available at
-`https://<user>.github.io/<mypkg/` (it will take a few minutes for the
-magic to work remotely).
+Now every time a commit is pushed on the GitHub repository (don’t forget
+to commit the `.Rd` files in `man/`), GitHub Actions will build the
+website and make it available at `https://<user>.github.io/<mypkg/` (it
+will take a few minutes for the magic to work remotely).
 
 <!-- If you get a **404 error**, be sure to check that the GitHub Pages link to the -->
 <!-- `/docs` folder of the `gh-pages` branch (under Settings > Pages > Build and -->
 <!-- deployment). -->
+
+Finally, a logo could be associated to the package: See
+[guidance](https://r-pkgs.org/website.html#logo) for the logo’s
+specifications, and use
+`[favicon](https://github.com/ramiromagno/favicon)::write_favicon_set("logo/svg_src", "pkgdown/favicon")`
+to create all favicon flavors.
