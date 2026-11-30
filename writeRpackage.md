@@ -256,6 +256,6 @@ will take a few minutes for the magic to work remotely).
 Finally, a logo could be associated to the package: See
 [guidance](https://r-pkgs.org/website.html#logo) for the logo’s
 specifications, and use
-`favion::write_favicon_set("logo/svg_src", "pkgdown/favicon")` (from the
-[favicon](https://github.com/ramiromagno/favicon) package)to create all
-favicon flavors.
+`favicon::write_favicon_set("logo/svg_src", "pkgdown/favicon")` (from
+the [favicon](https://github.com/ramiromagno/favicon) package) to create
+all favicon flavors.
