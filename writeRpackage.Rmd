@@ -301,14 +301,11 @@ To have a nice organisation of the functions, edit `_pkgdown.yml` and add
 something like this, with as many subsections as needed (see details in
 [pkgdown::build_reference](https://pkgdown.r-lib.org/reference/build_reference.html)):
 
-
 ```
 reference:
-- title: Basic, but Hopefully Useful, Functions
-- subtitle: Data management
-  desc: |
-    Functions to handle data from vectors and data frames.
-  contents:
+- title: Data management
+  desc: Functions to handle data from vectors and data frames.
+- contents:
   - colNAs
   - extrange
   - kcut
