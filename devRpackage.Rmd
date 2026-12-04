@@ -1,7 +1,7 @@
 ---
-title: "Basic steps to write an R package"
+title: "Basic steps to develop an R package"
 author: "Mathieu Basille"
-date: "2026-11-16"
+date: "2026-12-04"
 output:
   md_document:
     preserve_yaml: true
@@ -19,7 +19,7 @@ document()
 run_examples()
 check()
 
-## Website (README.Rmd → README.md + full site)
+## Website (README.Rmd → README.md + full site en local)
 devtools::build_readme()
 pkgdown::build_site()
 
@@ -37,7 +37,7 @@ gitcreds::gitcreds_set()
 credentials::set_github_pat()
 ```
 
-This document briefly explains the minimal steps to write a package for
+This document briefly explains the minimal steps to develop a package for
 R. Detailed information are given in the ["R Packages" online
 book](https://r-pkgs.org/) by Hadley Wickham and Jennifer Bryan and the R manual
 ["Writing R
@@ -314,9 +314,9 @@ reference:
 ```
 
 Now every time a commit is pushed on the GitHub repository (don't forget to
-commit the `.Rd` files in `man/`), GitHub Actions will build the website and
-make it available at `https://<user>.github.io/<mypkg/` (it will take a few
-minutes for the magic to work remotely).
+update `_pkgdown.yml` and commit the `.Rd` files in `man/`), GitHub Actions will
+build the website and make it available at `https://<user>.github.io/<mypkg/`
+(it will take a few minutes for the magic to work remotely).
 
 <!-- If you get a **404 error**, be sure to check that the GitHub Pages link to the -->
 <!-- `/docs` folder of the `gh-pages` branch (under Settings > Pages > Build and -->

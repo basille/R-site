@@ -1,22 +1,22 @@
 ---
-title: "Basic steps to write an R package"
+title: "Basic steps to develop an R package"
 author: "Mathieu Basille"
-date: "2026-11-16"
+date: "2026-12-04"
 output:
   md_document:
     preserve_yaml: true
 ---
 
-This document briefly explains the minimal steps to write a package for
+This document briefly explains the minimal steps to develop a package for
 R. Detailed information are given in the [“R Packages” online
-book](https://r-pkgs.org/) by Hadley Wickham and Jennifer Bryan and the
-R manual [“Writing R
-Extensions”](http://cran.r-project.org/doc/manuals/R-exts.html). This
-tutorial makes extensive use of the [package
-`devtools`](https://cran.r-project.org/package=devtools), but also
-relies on the base R package `tools`, as well as packages `roxygen2`,
-`testthat`, and `knitr`, and eventually `pkgdown` and `nanonext` to
-create a companion website. Let’s install them now:
+book](https://r-pkgs.org/) by Hadley Wickham and Jennifer Bryan and the R manual
+[“Writing R
+Extensions”](http://cran.r-project.org/doc/manuals/R-exts.html). This tutorial
+makes extensive use of the [package
+`devtools`](https://cran.r-project.org/package=devtools), but also relies on the
+base R package `tools`, as well as packages `roxygen2`, `testthat`, and `knitr`,
+and eventually `pkgdown` and `nanonext` to create a companion website. Let’s
+install them now:
 
     install.packages(c("devtools", "roxygen2", "testthat", "knitr", "pkgdown", "nanonext"))
 
@@ -245,9 +245,10 @@ in
       - …
 
 Now every time a commit is pushed on the GitHub repository (don’t forget
-to commit the `.Rd` files in `man/`), GitHub Actions will build the
-website and make it available at `https://<user>.github.io/<mypkg/` (it
-will take a few minutes for the magic to work remotely).
+to update `_pkgdown.yml` and commit the `.Rd` files in `man/`), GitHub
+Actions will build the website and make it available at
+`https://<user>.github.io/<mypkg/` (it will take a few minutes for the
+magic to work remotely).
 
 <!-- If you get a **404 error**, be sure to check that the GitHub Pages link to the -->
 <!-- `/docs` folder of the `gh-pages` branch (under Settings > Pages > Build and -->
