@@ -19,8 +19,9 @@ document()
 run_examples()
 check()
 
-## Website (README.Rmd → README.md + full site en local)
-devtools::build_readme()
+## Website and doc (README.Rmd → README.md + full site en local)
+build_readme()
+build_manual(path = ".")
 pkgdown::build_site()
 
 ## Install locally
@@ -130,7 +131,7 @@ repository for instance:
 
 
 ```{r readme-build, eval = FALSE}
-devtools::build_readme()
+build_readme()
 ```
 
 ## R code and documentation
@@ -194,21 +195,14 @@ test()
 Now don't forget to write the changelog and news in the NEWS file, as well as
 updating other documentation files (see
 [details](https://r-pkgs.org/other-markdown.html)). If necessary, update the
-`README.md` file as well (with `devtools::build_readme()`).
+`README.md` file as well (with `build_readme()`).
 
-If required, the PDF manual can be easily generated with the function `manual`
-from `basr`, which is wrapper to `R CMD Rd2pdf`. The function needs the package
-name or path as input. Options include the target directory (by default, the
-package directory, which is where I leave them), and two additional options to
-preview (`preview = TRUE` by default) or overwrite (`overwrite = FALSE` by
-default) the PDF.
+If required, the PDF manual can be easily generated with the function
+`build_manual` from `devtools`, which is a wrapper to `R CMD Rd2pdf` (note that
+the PDF file is overwritten if it already exists):
 
 ```{r manual, eval = FALSE}
-basr::manual()
-basr::manual(overwrite = TRUE)
-## manual(path = "src/contrib", preview = FALSE, overwrite = TRUE)
-
-## Check argument 'manual' in 'build' (FALSE by default)
+build_manual(path = ".")
 ```
 
 ## Installation and packaging
